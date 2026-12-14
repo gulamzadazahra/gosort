@@ -1,23 +1,26 @@
-// Name Surname StudentID
+// Zahra Gulamzada 251ADB023
 // Resources used: <every AI tool, website and book you used; details in comments where you used them>
 
 package main
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
-	StudentName    = "Name"
-	StudentSurname = "Surname"
-	StudentID      = "StudentID"
+	StudentName    = "Zahra"
+	StudentSurname = "Gulamzada"
+	StudentID      = "251ADB023"
 )
 
-// Do not import "sort" or "slices" in this file. Sorting of chunks is done by
-// SortChunk (in given.go); merging is your own code.
-
-// ChunkCount returns how many chunks n numbers are split into:
-// ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
 func ChunkCount(n int) int {
-	// TODO
-	return 0
+	// AI (Claude): prompt "how do I compute ceil(sqrt(n)) in Go".
+	//   I used the idea of an integer loop to avoid floating-point rounding.
+	k := 0
+	for k*k < n {
+		k++
+	}
+	if k < 4 {
+		return 4
+	}
+	return k
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
