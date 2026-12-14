@@ -41,8 +41,29 @@ func SplitChunks(nums []int, k int) [][]int {
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
 func MergeTwo(a, b []int) []int {
-	// TODO
-	return nil
+	// AI (Claude): prompt "help me write MergeTwo in Go, merging two sorted
+	//   slices with two indexes, without importing sort or slices"
+	//   Link: <paste your conversation link here>
+	//   I used the two-index merge idea and the "append the leftovers" step.
+	result := make([]int, 0, len(a)+len(b)) // new slice, so a and b are never changed
+	i, j := 0, 0                            // i walks through a, j walks through b
+
+	// Take the smaller front element until one slice runs out.
+	for i < len(a) && j < len(b) {
+		if a[i] <= b[j] {
+			result = append(result, a[i])
+			i++
+		} else {
+			result = append(result, b[j])
+			j++
+		}
+	}
+
+	// At most one of these still has elements; they are already sorted,
+	// so they can be appended as they are.
+	result = append(result, a[i:]...)
+	result = append(result, b[j:]...)
+	return result
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
