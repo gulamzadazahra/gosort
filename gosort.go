@@ -3,6 +3,8 @@
 
 package main
 
+import "sync"
+
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
 	StudentName    = "Zahra"
@@ -43,7 +45,6 @@ func SplitChunks(nums []int, k int) [][]int {
 func MergeTwo(a, b []int) []int {
 	// AI (Claude): prompt "help me write MergeTwo in Go, merging two sorted
 	//   slices with two indexes, without importing sort or slices"
-	//   Link: <paste your conversation link here>
 	//   I used the two-index merge idea and the "append the leftovers" step.
 	result := make([]int, 0, len(a)+len(b)) // new slice, so a and b are never changed
 	i, j := 0, 0                            // i walks through a, j walks through b
@@ -77,7 +78,17 @@ func MergeAll(chunks [][]int) []int {
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
 func SortChunks(chunks [][]int, sortFn func([]int)) {
-	// TODO
+	// AI (Claude): prompt "<i need help with this i kind remember how its done but i cant put it in to code. I know it parts the array in specific intervals and sorts it and repeats it until the whole thing is sort>"
+	//   I used the WaitGroup pattern (Add before go, Done in defer, Wait after the loop).
+	var wg sync.WaitGroup
+	for _, chunk := range chunks {
+		wg.Add(1) // one more goroutine to wait for, before starting it
+		go func(c []int) {
+			defer wg.Done() // this goroutine is finished
+			sortFn(c)
+		}(chunk)
+	}
+	wg.Wait() // block until every Done() has happened
 }
 
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
