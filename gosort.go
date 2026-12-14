@@ -3,7 +3,12 @@
 
 package main
 
-import "sync"
+import (
+	"fmt"
+	"strconv"
+	"strings"
+	"sync"
+)
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
@@ -106,6 +111,21 @@ func ConcurrentSort(nums []int) []int {
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
-	return nil, nil
+	// AI (Claude): prompt "<plss help me with thisss >"
+	//   I used the plan: Split into lines, TrimSpace, skip blanks, Atoi, and
+	//   an error that contains the line number.
+	lines := strings.Split(text, "\n")
+	nums := make([]int, 0, len(lines))
+	for i, line := range lines {
+		line = strings.TrimSpace(line) // removes spaces, tabs and \r
+		if line == "" {
+			continue // blank lines are skipped, but still counted by i
+		}
+		n, err := strconv.Atoi(line)
+		if err != nil {
+			return nil, fmt.Errorf("line %d: invalid integer %q", i+1, line)
+		}
+		nums = append(nums, n)
+	}
+	return nums, nil
 }
